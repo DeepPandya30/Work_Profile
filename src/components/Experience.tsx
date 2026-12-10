@@ -28,7 +28,7 @@ export function Experience() {
       index="03"
       label="experience"
       title="Timeline"
-      description="Work, education, teaching and achievements — most recent first."
+      description="Most recent first."
     >
       <div role="tablist" aria-label="Filter timeline" className="mb-10 flex flex-wrap gap-2">
         {kinds.map((k) => (

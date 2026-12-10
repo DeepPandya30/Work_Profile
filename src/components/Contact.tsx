@@ -39,7 +39,7 @@ export function Contact() {
       index="07"
       label="contact"
       title="Let's talk."
-      description="Open to conversations about quantitative engineering, risk, machine learning and interesting engineering problems."
+      description="Open to conversations on quant, risk and ML."
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>

@@ -82,6 +82,10 @@ function BrowserFrame({ product }: { product: Product }) {
           src={asset(product.image)}
           alt={`Screenshot of ${product.name}`}
           loading="lazy"
+          // Catch images that finished loading before hydration attached onLoad.
+          ref={(img) => {
+            if (img?.complete && img.naturalWidth) setLoaded(true);
+          }}
           onLoad={() => setLoaded(true)}
           className={cn(
             "size-full object-cover object-top transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.02]",
@@ -120,7 +124,7 @@ export function LiveProducts() {
       index="02"
       label="live products"
       title="Shipped & live"
-      description="Applications I've built and deployed — across financial markets, AI and research workflows. Pick one to preview it."
+      description="Products I've built and shipped."
     >
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
         {/* Product selector */}

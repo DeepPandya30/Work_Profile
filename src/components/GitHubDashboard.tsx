@@ -191,7 +191,7 @@ export function GitHubDashboard() {
       index="06"
       label="github"
       title="GitHub dashboard"
-      description="Live data from the public GitHub API — fetched in your browser and cached for 30 minutes."
+      description="Live from the GitHub API."
     >
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <a

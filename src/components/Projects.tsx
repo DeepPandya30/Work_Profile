@@ -164,7 +164,7 @@ export function Projects({ activeTech, clearTech }: { activeTech: string | null;
       index="04"
       label="projects"
       title="Project explorer"
-      description="Research and engineering work. Filter by area, expand a card for the problem, implementation and architecture."
+      description="Research and engineering work."
     >
       <div className="mb-8 flex flex-wrap items-center gap-2">
         {categories.map((c) => (

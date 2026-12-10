@@ -20,10 +20,10 @@ export const profile = {
   role: "Quantitative Risk Analyst",
   location: "Gandhinagar, Gujarat, India",
   intro:
-    "I'm an engineer interested in building intelligent systems and solving practical engineering problems. My work spans machine learning, deep learning, natural language processing, data engineering and research. I enjoy exploring new technologies, experimenting with ideas and turning concepts into working applications.",
+    "I build intelligent systems and solve practical engineering problems — across machine learning, deep learning, NLP, data engineering and research. I like turning ideas into working applications.",
   // Short line used in the hero.
   tagline:
-    "Quantitative risk in high-frequency trading. Machine learning, deep learning and data engineering by background.",
+    "Quant risk in high-frequency trading. ML, deep learning and data engineering background.",
   interests: [
     "Software Engineering",
     "Quantitative Engineering",
@@ -85,15 +85,12 @@ export const timeline: TimelineItem[] = [
     period: "Present",
     location: "India",
     current: true,
-    summary:
-      "Contributing to the build-out of the firm's quantitative risk management framework in an algorithmic, high-frequency trading environment.",
+    summary: "Building the firm's quantitative risk framework for HFT.",
     points: [
-      "Contributing to the development and establishment of the firm's quantitative risk management framework.",
-      "Trade-level risk monitoring and analysis.",
-      "Trade reconciliation and investigation of trading-related discrepancies.",
-      "Post-trade analysis — tracing the trade lifecycle from order generation and execution through completion and exit.",
-      "Exploring risk monitoring, exposure analysis and operational risk controls for algorithmic trading.",
-      "Working with the trading and risk tooling used across the HFT ecosystem.",
+      "Building the firm's quantitative risk framework",
+      "Trade-level risk monitoring and exposure analysis",
+      "Trade reconciliation and discrepancy investigation",
+      "Post-trade analysis across the order lifecycle",
     ],
     tags: ["Risk Management", "HFT", "Post-Trade Analytics", "Reconciliation", "Python", "C++"],
   },
@@ -104,11 +101,7 @@ export const timeline: TimelineItem[] = [
     org: "Dhirubhai Ambani University",
     period: "Jul 2024 – Present",
     location: "Gandhinagar, Gujarat",
-    points: [
-      "Assisted in conducting undergraduate lab sessions.",
-      "Clarified technical concepts for students.",
-      "Evaluated assignments.",
-    ],
+    points: ["Ran undergraduate lab sessions", "Evaluated assignments"],
     tags: ["Teaching", "Data Structures", "Digital Communication"],
   },
   {
@@ -137,10 +130,8 @@ export const timeline: TimelineItem[] = [
     period: "Jan 2024 – Jun 2024",
     location: "Ahmedabad, Gujarat",
     points: [
-      "Engineered scalable ETL pipelines.",
-      "Automated extraction of global intellectual-property data using web scraping and APIs.",
-      "Worked with data from Southeast Asia, Europe, North America and other regions.",
-      "Enabled faster, cleaner data-driven insights.",
+      "Built scalable ETL pipelines",
+      "Automated global IP-data extraction via scraping and APIs",
     ],
     tags: ["ETL", "Web Scraping", "APIs", "Python", "SQL"],
   },
@@ -187,14 +178,13 @@ export const projects: Project[] = [
     title: "Energy-Efficient Path Planning in UAV-Assisted WSANs",
     status: "Ongoing Research",
     summary:
-      "Clustering-based protocols and multi-UAV path planning to cut energy use and latency in wireless sensor and actor networks.",
+      "Clustering + multi-UAV path planning to cut energy use and latency in sensor networks.",
     problem:
-      "Sensor nodes in large WSANs drain unevenly and data collection is slow. UAVs can collect data, but cluster formation and UAV routes have to be optimized together to save energy and reduce latency.",
+      "Sensor nodes drain unevenly and data collection is slow.",
     implementation: [
-      "Implemented clustering-based protocols using Divisive Hierarchical Clustering with K-means++.",
-      "Minimized energy consumption and balanced workload across sensor nodes.",
-      "Optimized multi-UAV path planning as a Multiple Travelling Salesman Problem (MTSP) using metaheuristic algorithms.",
-      "Focused on reducing latency and improving data-collection efficiency.",
+      "Divisive hierarchical clustering with K-means++ to balance node load",
+      "Multi-UAV routing as an MTSP, solved with metaheuristics",
+      "Optimizes for energy, latency and collection efficiency",
     ],
     architecture: [
       "Sensor field",
@@ -212,14 +202,13 @@ export const projects: Project[] = [
     title: "Deep Fake Challenges — Audio Deepfake Detection",
     status: "3rd place · DA-IICT Speech Lab challenge",
     summary:
-      "Real-vs-fake audio classification using Wav2Vec2 transformer features and MFCCs.",
+      "Real-vs-fake audio detection with Wav2Vec2 and MFCC features.",
     problem:
-      "Synthetic speech is increasingly hard to tell apart from real recordings, across languages. The goal was a classifier that reliably separates real from generated audio.",
+      "Synthetic speech is hard to tell apart from real recordings.",
     implementation: [
-      "Extracted transformer-based audio representations with Wav2Vec2 alongside MFCC features.",
-      "Handled class imbalance with data balancing and audio augmentation.",
-      "Built PyTorch data loaders with torchaudio for the training pipeline.",
-      "Trained and evaluated real-versus-fake audio classification models.",
+      "Wav2Vec2 embeddings combined with MFCC features",
+      "Data balancing and augmentation with torchaudio",
+      "PyTorch training pipeline for binary classification",
     ],
     architecture: [
       "Raw audio",
@@ -236,14 +225,13 @@ export const projects: Project[] = [
     id: "adversarial-cifar",
     title: "Targeted Adversarial Attacks on CIFAR-10",
     summary:
-      "Targeted FGSM and PGD attacks on ResNet18, plus adversarial training to measure and improve robustness.",
+      "Targeted FGSM/PGD attacks on ResNet18, and adversarial training to defend.",
     problem:
-      "Image classifiers can be steered to chosen wrong labels with tiny perturbations. This project measures how vulnerable a ResNet18 is and how much adversarial training helps.",
+      "Tiny perturbations can force a classifier to a chosen wrong label.",
     implementation: [
-      "Implemented targeted FGSM and PGD attacks against ResNet18 on CIFAR-10.",
-      "Evaluated robust accuracy and attack success rate across perturbation budgets (ε).",
-      "Applied adversarial training with label smoothing and data augmentation.",
-      "Built GPU-accelerated pipelines with automated logging and checkpointing.",
+      "Targeted FGSM and PGD attacks across perturbation budgets",
+      "Adversarial training with label smoothing and augmentation",
+      "GPU pipeline with logging and checkpoints",
     ],
     architecture: [
       "CIFAR-10",
@@ -260,14 +248,13 @@ export const projects: Project[] = [
     id: "scholarlens",
     title: "ScholarLens — Academic Research Assistant",
     summary:
-      "Retrieves arXiv papers, indexes them for semantic search and uses an LLM to surface research insights.",
+      "Research assistant: arXiv retrieval, semantic search and LLM insights.",
     problem:
-      "Finding and digesting relevant papers is slow. ScholarLens combines paper retrieval, a knowledge graph and semantic search with an LLM to speed up literature exploration.",
+      "Finding and digesting relevant papers is slow.",
     implementation: [
-      "Integrated the arXiv API for research paper retrieval.",
-      "Automated PDF text extraction with PyMuPDF.",
-      "Built semantic search using Sentence-BERT embeddings with FAISS, and Neo4j for paper relationships.",
-      "Integrated a Groq-hosted LLM via LangChain for research insights, served through a Streamlit UI.",
+      "arXiv retrieval and PyMuPDF text extraction",
+      "Sentence-BERT + FAISS search, Neo4j paper graph",
+      "Groq LLM via LangChain, Streamlit UI",
     ],
     architecture: [
       "arXiv API",
@@ -352,16 +339,12 @@ export const products: Product[] = [
     tagline: "Pre-market intelligence dashboard",
     url: "https://deeppandya30.github.io/market-morning-brief/",
     repo: "https://github.com/DeepPandya30/market-morning-brief",
-    description:
-      "An interactive financial market dashboard that brings global and Indian market information into a single pre-market workspace.",
+    description: "Global and Indian markets in one pre-market dashboard.",
     features: [
-      "Global market indices and market indicators",
-      "FII/DII activity and sector analysis",
-      "Nifty 50 technical analysis and pivot levels",
-      "Commodity, cryptocurrency and currency tracking",
-      "Market news and corporate event calendar",
-      "AI-generated morning summaries",
-      "Downloadable market reports and CSV data",
+      "Global indices, FII/DII flows, sectors",
+      "Nifty 50 technicals and pivots",
+      "Commodities, crypto and FX",
+      "AI morning summary + CSV reports",
     ],
     focus: ["Financial Data Analytics", "Market Intelligence", "Technical Analysis"],
     image: "/products/market-morning-brief.jpg",
@@ -372,16 +355,12 @@ export const products: Product[] = [
     tagline: "AI news & research aggregator",
     url: "https://ai-pulse-beta.vercel.app/",
     repo: "https://github.com/DeepPandya30/ai-pulse",
-    description:
-      "An AI-focused discovery platform bringing together developments across AI research, models, companies, developer tools and open-source ecosystems.",
+    description: "Everything happening in AI — research, models, tools and open source.",
     features: [
-      "AI news aggregation and breaking updates",
-      "Research paper discovery",
-      "AI model releases and tracking",
-      "Trending AI tools and GitHub repositories",
-      "Videos, podcasts and daily briefings",
-      "Topic-based discovery and AI-powered search",
-      "Source-linked information for verification",
+      "News and breaking updates",
+      "Papers and model releases",
+      "Trending tools and repos",
+      "AI-powered search with sources",
     ],
     focus: ["Artificial Intelligence", "Information Retrieval", "Research Discovery"],
     image: "/products/ai-pulse.jpg",
@@ -392,14 +371,11 @@ export const products: Product[] = [
     name: "Amey AI Labs",
     tagline: "Private-company intelligence & valuation research",
     url: "https://ameyailabs.com/",
-    description:
-      "A private-company intelligence platform consolidating company profiles, funding history, valuation context and due-diligence research into one workspace.",
+    description: "Private-company profiles, funding and valuation research in one workspace.",
     features: [
-      "Private-company intelligence and profiles",
-      "Funding history and financial context",
-      "Company valuation research and estimates",
-      "Structured due-diligence briefs",
-      "Evidence-based insights and research transparency",
+      "Company profiles and funding history",
+      "Valuation research and estimates",
+      "Due-diligence briefs",
       "Credit risk analytics (in development)",
     ],
     focus: ["Financial Intelligence", "Company Research", "Valuation Analytics"],

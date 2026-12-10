@@ -11,11 +11,6 @@ export function About() {
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Reveal>
           <p className="text-lg leading-relaxed text-muted">{profile.intro}</p>
-          <p className="mt-5 leading-relaxed text-muted">
-            Today I work on quantitative risk in high-frequency trading — monitoring trade-level risk, reconciling
-            trades and tracing the full order lifecycle. My background in ML research and data engineering shapes how I
-            approach it: measure carefully, automate the pipeline and build tools that hold up in production.
-          </p>
         </Reveal>
 
         {current && (

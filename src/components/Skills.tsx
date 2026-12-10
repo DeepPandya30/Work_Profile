@@ -21,7 +21,7 @@ export function Skills({ activeTech, onSelect }: { activeTech: string | null; on
       index="05"
       label="skills"
       title="Skills explorer"
-      description="No percentage bars. Click a technology to see — and highlight — the projects where it was applied."
+      description="Click a technology to see where I've used it."
     >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((group, gi) => (
