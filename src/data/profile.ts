@@ -21,9 +21,16 @@ export const profile = {
   location: "Gandhinagar, Gujarat, India",
   intro:
     "I build intelligent systems and solve practical engineering problems — across machine learning, deep learning, NLP, data engineering and research. I like turning ideas into working applications.",
-  // Short line used in the hero.
-  tagline:
-    "Quant risk in high-frequency trading. ML, deep learning and data engineering background.",
+  // Hero headline (each entry is one line) and short supporting lines.
+  headline: ["Risk, Markets,", "& Machine Learning."],
+  heroLines: [
+    "Markets move in microseconds; risk has to keep up.",
+    "I build the systems that measure it — with ML and data engineering underneath.",
+  ],
+  // Profile photo: drop the file in public/ and set e.g. "/profile.jpg". Empty = initials card.
+  photo: "",
+  availability: "Open to opportunities",
+  tagline: "Quant risk in high-frequency trading. ML, deep learning and data engineering background.",
   interests: [
     "Software Engineering",
     "Quantitative Engineering",
@@ -45,6 +52,15 @@ export const profile = {
     "C++ and Python for Quantitative Engineering",
   ],
 };
+
+// Three short "what I work on" columns under the hero.
+export const focusAreas = [
+  { title: "Quantitative Risk", text: "Risk frameworks, exposure monitoring and post-trade analytics for HFT." },
+  { title: "Machine Learning", text: "Deep learning for audio, vision and adversarial robustness." },
+  { title: "Data & LLM Systems", text: "ETL pipelines, semantic search and LLM-powered research tools." },
+];
+
+export const marquee = ["Risk", "Markets", "Machine Learning", "Deep Learning", "NLP", "Data Engineering", "Research"];
 
 export const links = {
   github: "https://github.com/DeepPandya30",
@@ -284,35 +300,10 @@ export const projects: Project[] = [
 // (case-insensitive exact match).
 
 export const skills: { category: string; items: string[] }[] = [
-  { category: "Programming", items: ["C", "C++", "Python", "MATLAB", "SQL"] },
-  { category: "Frameworks", items: ["PyTorch", "LangChain"] },
-  {
-    category: "Developer Tools",
-    items: ["Jupyter Notebook", "Git", "FastAPI", "Pydantic", "VS Code", "Linux Shell", "EasyEDA"],
-  },
-  { category: "Database", items: ["MySQL", "Neo4j", "FAISS"] },
-  {
-    category: "ML & Libraries",
-    items: [
-      "torchaudio",
-      "Wav2Vec2",
-      "MFCC",
-      "ResNet18",
-      "FGSM",
-      "PGD",
-      "Sentence-BERT",
-      "K-means++",
-      "Metaheuristics",
-      "Streamlit",
-      "PyMuPDF",
-      "Groq",
-    ],
-  },
-  { category: "Other", items: ["Arduino IDE"] },
-  {
-    category: "Coursework",
-    items: ["Data Structures and Algorithms", "Operating Systems", "DBMS", "Machine Learning"],
-  },
+  { category: "Quant & Risk", items: ["Risk Management", "HFT", "Post-Trade Analytics", "Reconciliation", "Market Microstructure"] },
+  { category: "Machine Learning", items: ["PyTorch", "Wav2Vec2", "ResNet18", "FGSM", "PGD", "Sentence-BERT", "K-means++", "Metaheuristics"] },
+  { category: "LLMs & Data", items: ["LangChain", "Groq", "FAISS", "Neo4j", "MySQL", "ETL", "Web Scraping", "FastAPI"] },
+  { category: "Languages & Tools", items: ["Python", "C++", "C", "SQL", "MATLAB", "Git", "Linux", "Streamlit"] },
 ];
 
 // ─── Live products ───────────────────────────────────────────

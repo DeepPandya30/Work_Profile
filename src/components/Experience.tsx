@@ -1,149 +1,94 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Briefcase, ChevronDown, GraduationCap, MapPin, Presentation, Trophy } from "lucide-react";
-import { useState } from "react";
-import { timeline, type TimelineKind } from "@/data/profile";
+import { motion, useScroll } from "framer-motion";
+import { Award, Briefcase, GraduationCap } from "lucide-react";
+import { useRef } from "react";
+import { timeline, type TimelineItem } from "@/data/profile";
 import { cn } from "@/lib/utils";
-import { Reveal, Section, Tag } from "./ui";
+import { Pill, Reveal, Section } from "./ui";
 
-const kinds: { id: TimelineKind | "all"; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "work", label: "Work" },
-  { id: "education", label: "Education" },
-  { id: "teaching", label: "Teaching" },
-  { id: "achievement", label: "Achievements" },
-];
-
-const icons = { work: Briefcase, education: GraduationCap, teaching: Presentation, achievement: Trophy };
-
-export function Experience() {
-  const [filter, setFilter] = useState<TimelineKind | "all">("all");
-  const [open, setOpen] = useState<string | null>(timeline[0]?.id ?? null);
-  const items = timeline.filter((t) => filter === "all" || t.kind === filter);
+/** Vertical timeline whose line draws itself as you scroll. */
+function Timeline({ items }: { items: TimelineItem[] }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] });
 
   return (
-    <Section
-      id="experience"
-      index="03"
-      label="experience"
-      title="Timeline"
-      description="Most recent first."
-    >
-      <div role="tablist" aria-label="Filter timeline" className="mb-10 flex flex-wrap gap-2">
-        {kinds.map((k) => (
-          <button
-            key={k.id}
-            role="tab"
-            aria-selected={filter === k.id}
-            onClick={() => setFilter(k.id)}
+    <ol ref={ref} className="relative mx-auto max-w-4xl">
+      <span aria-hidden className="absolute left-[7px] top-2 bottom-2 w-px bg-line md:left-[183px]" />
+      <motion.span
+        aria-hidden
+        style={{ scaleY: scrollYProgress }}
+        className="absolute left-[7px] top-2 bottom-2 w-px origin-top bg-gold md:left-[183px]"
+      />
+      {items.map((item, i) => (
+        <li key={item.id} className="relative pb-14 pl-10 last:pb-0 md:grid md:grid-cols-[160px_1fr] md:gap-12 md:pl-0">
+          <Reveal delay={0.05} className="mb-2 text-sm font-medium text-subtle md:mb-0 md:pt-1 md:text-right">
+            {item.period}
+          </Reveal>
+          <motion.span
+            aria-hidden
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.9 }}
             className={cn(
-              "rounded-full border px-3 py-1 text-sm transition-colors",
-              filter === k.id ? "border-fg bg-fg text-bg" : "border-line text-muted hover:text-fg",
+              "absolute left-0 top-1.5 size-[15px] rounded-full border-[3px] border-bg ring-1 md:left-[176px]",
+              item.current ? "bg-gold ring-gold" : "bg-accent-soft ring-line-strong",
             )}
-          >
-            {k.label}
-          </button>
-        ))}
-      </div>
+          />
+          <Reveal delay={0.1 + i * 0.02}>
+            <h3 className="text-lg font-semibold leading-snug">{item.title}</h3>
+            <p className="mt-0.5 text-sm font-medium text-accent">
+              @ {item.org}
+              {item.location && <span className="text-subtle"> · {item.location}</span>}
+            </p>
+            {item.meta && <Pill className="mt-3">{item.meta}</Pill>}
+            {item.points && (
+              <ul className="mt-3 space-y-1.5 text-sm text-ink">
+                {item.points.map((p) => (
+                  <li key={p} className="flex gap-2.5">
+                    <span className="mt-2 size-1 shrink-0 rounded-full bg-gold" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Reveal>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
-      <ol className="relative border-l border-line pl-0">
-        <AnimatePresence initial={false}>
-          {items.map((item, idx) => {
-            const Icon = icons[item.kind];
-            const expandable = !!item.points?.length || !!item.summary;
-            const isOpen = open === item.id;
-            return (
-              <motion.li
-                key={item.id}
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="relative mb-6 ml-8 last:mb-0 sm:ml-10"
-              >
-                <span
-                  className={cn(
-                    "absolute -left-[45px] top-4 grid size-7 place-items-center rounded-full border bg-bg sm:-left-[53px]",
-                    item.current ? "border-accent text-accent" : "border-line-strong text-subtle",
-                  )}
-                >
-                  <Icon className="size-3.5" />
-                </span>
-                <Reveal delay={Math.min(idx * 0.04, 0.2)}>
-                  <div
-                    className={cn(
-                      "rounded-xl border bg-elev transition-colors",
-                      item.current ? "border-accent/40" : "border-line",
-                    )}
-                  >
-                    <button
-                      onClick={() => expandable && setOpen(isOpen ? null : item.id)}
-                      aria-expanded={expandable ? isOpen : undefined}
-                      disabled={!expandable}
-                      className="flex w-full items-start justify-between gap-4 p-5 text-left disabled:cursor-default"
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-subtle">
-                          <span>{item.period}</span>
-                          {item.current && (
-                            <span className="rounded-full bg-accent-soft px-2 py-0.5 text-accent">current</span>
-                          )}
-                          {item.meta && <span className="text-muted">· {item.meta}</span>}
-                        </div>
-                        <h3 className={cn("mt-2 font-medium", item.current && "text-lg")}>{item.title}</h3>
-                        <p className="mt-0.5 text-sm text-muted">{item.org}</p>
-                        {item.location && (
-                          <p className="mt-1 flex items-center gap-1 text-xs text-subtle">
-                            <MapPin className="size-3" /> {item.location}
-                          </p>
-                        )}
-                      </div>
-                      {expandable && (
-                        <ChevronDown
-                          className={cn("mt-1 size-4 shrink-0 text-subtle transition-transform", isOpen && "rotate-180")}
-                        />
-                      )}
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && expandable && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="border-t border-line px-5 py-4">
-                            {item.summary && <p className="text-sm text-muted">{item.summary}</p>}
-                            {item.points && (
-                              <ul className="mt-3 space-y-2">
-                                {item.points.map((p) => (
-                                  <li key={p} className="flex gap-2 text-sm text-muted">
-                                    <span className="mt-2 size-1 shrink-0 rounded-full bg-accent" />
-                                    {p}
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                    {item.tags && (
-                      <div className="flex flex-wrap gap-1.5 px-5 pb-5">
-                        {item.tags.map((t) => (
-                          <Tag key={t}>{t}</Tag>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </Reveal>
-              </motion.li>
-            );
-          })}
-        </AnimatePresence>
-      </ol>
+export function Experience() {
+  return (
+    <Section id="experience" icon={Briefcase} title="Experience">
+      <Timeline items={timeline.filter((t) => t.kind === "work" || t.kind === "teaching")} />
+    </Section>
+  );
+}
+
+export function Education() {
+  const edu = timeline.filter((t) => t.kind === "education");
+  const wins = timeline.filter((t) => t.kind === "achievement");
+  return (
+    <Section id="education" icon={GraduationCap} title="Education">
+      <Timeline items={edu} />
+      {wins.length > 0 && (
+        <div className="mx-auto mt-16 flex max-w-4xl flex-wrap justify-center gap-4">
+          {wins.map((w, i) => (
+            <Reveal key={w.id} delay={i * 0.1} className="w-full sm:w-[calc(50%-0.5rem)]">
+              <div className="flex gap-4 rounded-2xl border border-line bg-soft p-5">
+                <Award className="size-6 shrink-0 text-accent" strokeWidth={1.6} />
+                <div>
+                  <p className="font-semibold leading-snug">{w.title}</p>
+                  <p className="mt-1 text-sm text-muted">{w.org}</p>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      )}
     </Section>
   );
 }

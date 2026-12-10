@@ -8,17 +8,18 @@ Built with Next.js (static export), TypeScript, Tailwind CSS v4, Framer Motion a
 
 ## Features
 
-- **Hero** with a cursor-reactive dot field and an interactive terminal (`help`, `ls`, `open <project>`, `stack <tech>`, `experience`, `theme`, `email`, Tab completion, ↑/↓ history, tappable command chips)
-- **⌘K / Ctrl+K / `/` command palette** — fuzzy search to jump to sections, open projects, highlight technologies, toggle theme, copy email
-- Scroll progress bar and cursor spotlight on cards
-- **About** — intro, current role, interests
-- **Live products** — Morning Market Brief, AI Pulse and Amey AI Labs with real screenshots in a browser frame, live reachability status, features and links (terminal `live` / `visit <id>`, palette)
-- **Experience timeline** — filterable (work / education / teaching / achievements), expandable entries
-- **Project explorer** — category filters, expandable cards with problem, implementation and architecture flow
-- **Skills explorer** — click a technology to highlight the projects that use it (no fake proficiency bars)
-- **GitHub dashboard** — live stats, contribution calendar, languages and repositories from the public GitHub API, cached 30 min with graceful fallbacks on rate limits/errors
-- **Contact** — links plus a mail-composer form (no backend required)
-- Dark-first with light mode, responsive, keyboard accessible, respects `prefers-reduced-motion`, SEO metadata + JSON-LD
+Clean, light, editorial design: serif headings, lavender accents, minimal text.
+
+- **Hero**: headline with a line-by-line reveal, profile photo card with parallax, and three "what I work on" columns
+- **Marquee** strip with keywords
+- **Experience** and **Education** timelines whose line draws as you scroll
+- **Live products**: screenshot cards for Morning Market Brief, AI Pulse and Amey AI Labs
+- **Projects**: category filter chips with animated reflow and an expandable "How it works" section
+- **Skills** grouped into four short lines
+- **Contact**: mail-composer form, no backend needed
+- Scroll progress bar, active-section nav underline, responsive, respects `prefers-reduced-motion`, SEO metadata and JSON-LD
+
+**Profile photo:** put the image in `public/` (e.g. `public/profile.jpg`) and set `profile.photo = "/profile.jpg"` in `src/data/profile.ts`. Until then, the card shows your initials.
 
 ## Editing content
 
@@ -66,9 +67,9 @@ Or via CLI: `npm i -g vercel && vercel --prod`.
 
 ```
 src/
-  app/            layout (SEO, theme bootstrapping), page, global styles
-  components/     Hero, Terminal, About, Experience, Projects, Skills,
-                  GitHubDashboard, Contact, Nav, Footer, ui primitives
+  app/            layout (SEO, fonts), page, global styles
+  components/     Nav, Hero (+ Marquee), Experience (+ Education), LiveProducts,
+                  Projects, Skills, Contact, Footer, ui primitives
   data/profile.ts all site content
   lib/utils.ts    base-path + helpers
 profile-readme/   README for the GitHub profile repo (DeepPandya30/DeepPandya30)

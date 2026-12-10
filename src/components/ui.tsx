@@ -1,94 +1,96 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { LucideIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+export const ease = [0.22, 1, 0.36, 1] as const;
+
 export function Section({
   id,
-  index,
-  label,
+  icon: Icon,
   title,
-  description,
+  subtitle,
+  tinted,
   children,
 }: {
   id: string;
-  index: string;
-  label: string;
+  icon: LucideIcon;
   title: string;
-  description?: string;
+  subtitle?: string;
+  tinted?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <Reveal>
-        <p className="font-mono text-xs tracking-wider text-accent">
-          <span className="text-subtle">{index} /</span> {label}
-        </p>
-        <h2 id={`${id}-title`} className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          {title}
-        </h2>
-        {description && <p className="mt-3 max-w-2xl text-muted">{description}</p>}
-      </Reveal>
-      <div className="mt-12">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className={cn(tinted && "bg-soft")}>
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal className="text-center">
+          <h2 id={`${id}-title`} className="inline-flex items-center gap-3 font-serif text-4xl tracking-tight sm:text-5xl">
+            <Icon className="size-6 text-gold" strokeWidth={1.6} aria-hidden />
+            {title}
+          </h2>
+          {subtitle && <p className="mt-3 text-sm font-medium text-accent">{subtitle}</p>}
+        </Reveal>
+        <div className="mt-14">{children}</div>
+      </div>
     </section>
   );
 }
 
-export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+  y = 10,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+  y?: number;
+}) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 1, delay, ease }}
     >
       {children}
     </motion.div>
   );
 }
 
-export function Tag({ children, active, className }: { children: ReactNode; active?: boolean; className?: string }) {
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] leading-5 transition-colors",
-        active ? "border-accent/60 bg-accent-soft text-accent" : "border-line text-muted",
-        className,
-      )}
-    >
+    <p className={cn("border-l-2 border-gold pl-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent", className)}>
+      {children}
+    </p>
+  );
+}
+
+export function Pill({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-ink", className)}>
       {children}
     </span>
   );
 }
 
-type ButtonProps = ComponentProps<"a"> & { variant?: "primary" | "ghost" };
-
-export function ButtonLink({ variant = "ghost", className, children, ...props }: ButtonProps) {
+export function PillLink({ className, children, ...props }: ComponentProps<"a">) {
   const external = typeof props.href === "string" && /^https?:/.test(props.href);
   return (
     <a
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...props}
       className={cn(
-        "inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors",
-        variant === "primary"
-          ? "bg-fg text-bg hover:opacity-90"
-          : "border border-line-strong bg-elev text-fg hover:border-subtle",
+        "inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 py-1.5 text-xs font-semibold text-fg transition-colors hover:border-fg hover:text-fg",
         className,
       )}
     >
       {children}
     </a>
-  );
-}
-
-export function Card({ className, children, ...props }: ComponentProps<"div">) {
-  return (
-    <div {...props} className={cn("spotlight rounded-xl border border-line bg-elev", className)}>
-      {children}
-    </div>
   );
 }
 

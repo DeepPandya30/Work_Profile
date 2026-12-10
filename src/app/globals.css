@@ -1,47 +1,34 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  --bg: #fbfbfa;
-  --bg-elev: #ffffff;
-  --fg: #16181d;
-  --muted: #5d636f;
-  --subtle: #8a909b;
-  --border: #e4e5e8;
-  --border-strong: #cfd2d8;
-  --accent: #0f8a5f;
-  --accent-soft: rgba(15, 138, 95, 0.1);
-  --grid: rgba(22, 24, 29, 0.045);
+  --bg: #fbfaf7;
+  --bg-soft: #f4f1ea;
+  --fg: #0b1f3a;
+  --muted: #4a5568;
+  --subtle: #8a94a6;
+  --border: #e7e1d3;
+  --border-strong: #d8cfba;
+  --accent: #9c7420; /* gold, dark enough for text */
+  --gold: #c9a44c; /* bright gold for lines, dots, bars */
+  --accent-ink: #1f3a5f; /* soft navy for body copy */
+  --accent-soft: #f3ecd9;
   color-scheme: light;
-}
-
-.dark {
-  --bg: #08090b;
-  --bg-elev: #0f1114;
-  --fg: #e8eaed;
-  --muted: #9aa0aa;
-  --subtle: #636874;
-  --border: #1d2026;
-  --border-strong: #2b2f37;
-  --accent: #4ade9a;
-  --accent-soft: rgba(74, 222, 154, 0.1);
-  --grid: rgba(255, 255, 255, 0.035);
-  color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
-  --color-elev: var(--bg-elev);
+  --color-soft: var(--bg-soft);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
   --color-line: var(--border);
   --color-line-strong: var(--border-strong);
   --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-playfair);
 }
 
 html {
@@ -59,68 +46,40 @@ body {
   overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--accent-soft);
+  background: #f1e4c0;
   color: var(--fg);
-}
-
-/* Faint engineering grid behind the hero */
-.bg-grid {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
-}
-
-.caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  background: var(--accent);
-  vertical-align: text-bottom;
-  animation: blink 1.1s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
 }
 
 @layer base {
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 }
 
-/* Cursor spotlight on cards — position set by a pointermove listener in Portfolio */
-.spotlight {
-  position: relative;
-  isolation: isolate;
+/* Infinite marquee strip */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 80s linear infinite;
 }
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 65%);
-  z-index: -1;
+.marquee:hover {
+  animation-play-state: paused;
 }
-.spotlight:hover::before {
-  opacity: 1;
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
-@media (hover: none) {
-  .spotlight::before {
-    display: none;
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
   }
 }
