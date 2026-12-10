@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="46" viewBox="0 0 128 46" role="img" aria-label="Projects">
+  <defs>
+    <linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect width="128" height="46" rx="23"/></clipPath>
+  </defs>
+  <style>.sh{animation:sh 5s ease-in-out infinite}@keyframes sh{0%{transform:translateX(-120px)}40%,100%{transform:translateX(168px)}}</style>
+  <rect width="128" height="46" rx="23" fill="#0b1f3a"/>
+  <g clip-path="url(#c)"><rect class="sh" width="80" height="46" fill="url(#s)"/></g>
+  <text x="64.0" y="29" text-anchor="middle" font-family="'Segoe UI',-apple-system,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#c9a44c">PROJECTS</text>
+</svg>
