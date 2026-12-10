@@ -29,6 +29,14 @@ I'm an engineer interested in building intelligent systems and solving practical
 
 `Quantitative Risk Management` `High-Frequency Trading` `Market Microstructure` `Algorithmic Trading` `Post-Trade Analytics` `Machine Learning` `Deep Learning` `NLP` `Computer Vision` `Data Engineering`
 
+### 🚀 Live products
+
+| Product | What it is | Focus |
+| --- | --- | --- |
+| [**Morning Market Brief**](https://deeppandya30.github.io/market-morning-brief/) · [code](https://github.com/DeepPandya30/market-morning-brief) | Pre-market dashboard — global indices, FII/DII flows, sectors, Nifty 50 technicals & pivots, commodities/crypto/FX, news & events, AI morning summaries, CSV reports | Market intelligence · Technical analysis |
+| [**AI Pulse**](https://ai-pulse-beta.vercel.app/) · [code](https://github.com/DeepPandya30/ai-pulse) | AI news & research aggregator — papers, model releases, trending tools & repos, daily briefings, AI-powered search with source links | AI · Information retrieval |
+| [**Amey AI Labs**](https://ameyailabs.com/) | Private-company intelligence — profiles, funding history, valuation research, due-diligence briefs; credit-risk analytics in development | Financial intelligence · Valuation |
+
 ### Featured projects
 
 | Project | What it does | Stack |

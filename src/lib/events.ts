@@ -25,5 +25,11 @@ export function openProject(id: string) {
   }, hidden ? 120 : 0);
 }
 
+/** Select a live product in the showcase and scroll to it. */
+export function selectProduct(id: string) {
+  window.dispatchEvent(new CustomEvent("product:select", { detail: id }));
+  document.getElementById("live")?.scrollIntoView({ behavior: "smooth" });
+}
+
 export const scrollToSection = (id: string) =>
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });

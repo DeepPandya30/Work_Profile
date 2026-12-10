@@ -188,7 +188,7 @@ export function GitHubDashboard() {
   return (
     <Section
       id="github"
-      index="05"
+      index="06"
       label="github"
       title="GitHub dashboard"
       description="Live data from the public GitHub API — fetched in your browser and cached for 30 minutes."

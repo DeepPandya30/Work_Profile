@@ -25,7 +25,7 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      index="02"
+      index="03"
       label="experience"
       title="Timeline"
       description="Work, education, teaching and achievements — most recent first."

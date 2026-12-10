@@ -36,7 +36,7 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      index="06"
+      index="07"
       label="contact"
       title="Let's talk."
       description="Open to conversations about quantitative engineering, risk, machine learning and interesting engineering problems."

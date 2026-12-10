@@ -18,7 +18,7 @@ export function Skills({ activeTech, onSelect }: { activeTech: string | null; on
   return (
     <Section
       id="skills"
-      index="04"
+      index="05"
       label="skills"
       title="Skills explorer"
       description="No percentage bars. Click a technology to see — and highlight — the projects where it was applied."

@@ -3,6 +3,7 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect, useState } from "react";
 import { About } from "./About";
+import { LiveProducts } from "./LiveProducts";
 import { CommandPalette } from "./CommandPalette";
 import { ScrollProgress } from "./ScrollProgress";
 import { Contact } from "./Contact";
@@ -52,6 +53,7 @@ export function Portfolio() {
         <Hero />
         <div className="border-t border-line" />
         <About />
+        <LiveProducts />
         <Experience />
         <Projects activeTech={activeTech} clearTech={() => setActiveTech(null)} />
         <Skills activeTech={activeTech} onSelect={setActiveTech} />

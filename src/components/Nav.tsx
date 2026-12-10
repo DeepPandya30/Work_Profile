@@ -10,6 +10,7 @@ import { GitHubIcon } from "./ui";
 
 export const navItems = [
   { id: "about", label: "About" },
+  { id: "live", label: "Live" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },

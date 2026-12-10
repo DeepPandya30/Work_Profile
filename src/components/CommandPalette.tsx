@@ -6,7 +6,9 @@ import {
   Copy,
   CornerDownLeft,
   FolderGit2,
+  Globe,
   Hash,
+  MonitorPlay,
   Mail,
   Search,
   SunMoon,
@@ -14,8 +16,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { links, projects } from "@/data/profile";
-import { highlightTech, openProject, scrollToSection, toggleTheme } from "@/lib/events";
+import { links, products, projects } from "@/data/profile";
+import { highlightTech, openProject, scrollToSection, selectProduct, toggleTheme } from "@/lib/events";
 import { cn, norm } from "@/lib/utils";
 import { navItems } from "./Nav";
 import { GitHubIcon } from "./ui";
@@ -39,6 +41,24 @@ function buildActions(): Action[] {
       label: `Go to ${n.label}`,
       icon: Hash,
       run: () => scrollToSection(n.id),
+    })),
+    ...products.map((p) => ({
+      id: `prod-${p.id}`,
+      group: "Live products",
+      label: `Preview ${p.name}`,
+      hint: "preview",
+      keywords: p.tagline + " " + p.focus.join(" "),
+      icon: MonitorPlay,
+      run: () => selectProduct(p.id),
+    })),
+    ...products.map((p) => ({
+      id: `visit-${p.id}`,
+      group: "Live products",
+      label: `Visit ${p.name}`,
+      hint: p.url.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+      keywords: p.tagline,
+      icon: Globe,
+      run: () => window.open(p.url, "_blank", "noopener"),
     })),
     ...projects.map((p) => ({
       id: `proj-${p.id}`,

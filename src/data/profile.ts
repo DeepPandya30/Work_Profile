@@ -327,3 +327,82 @@ export const skills: { category: string; items: string[] }[] = [
     items: ["Data Structures and Algorithms", "Operating Systems", "DBMS", "Machine Learning"],
   },
 ];
+
+// ─── Live products ───────────────────────────────────────────
+// Shipped, publicly reachable applications. Screenshots live in public/products/.
+
+export interface Product {
+  id: string;
+  name: string;
+  tagline: string;
+  url: string;
+  repo?: string;
+  description: string;
+  features: string[];
+  focus: string[];
+  image: string;
+  /** Optional badge, e.g. "Beta". */
+  badge?: string;
+}
+
+export const products: Product[] = [
+  {
+    id: "morning-brief",
+    name: "Morning Market Brief",
+    tagline: "Pre-market intelligence dashboard",
+    url: "https://deeppandya30.github.io/market-morning-brief/",
+    repo: "https://github.com/DeepPandya30/market-morning-brief",
+    description:
+      "An interactive financial market dashboard that brings global and Indian market information into a single pre-market workspace.",
+    features: [
+      "Global market indices and market indicators",
+      "FII/DII activity and sector analysis",
+      "Nifty 50 technical analysis and pivot levels",
+      "Commodity, cryptocurrency and currency tracking",
+      "Market news and corporate event calendar",
+      "AI-generated morning summaries",
+      "Downloadable market reports and CSV data",
+    ],
+    focus: ["Financial Data Analytics", "Market Intelligence", "Technical Analysis"],
+    image: "/products/market-morning-brief.jpg",
+  },
+  {
+    id: "ai-pulse",
+    name: "AI Pulse",
+    tagline: "AI news & research aggregator",
+    url: "https://ai-pulse-beta.vercel.app/",
+    repo: "https://github.com/DeepPandya30/ai-pulse",
+    description:
+      "An AI-focused discovery platform bringing together developments across AI research, models, companies, developer tools and open-source ecosystems.",
+    features: [
+      "AI news aggregation and breaking updates",
+      "Research paper discovery",
+      "AI model releases and tracking",
+      "Trending AI tools and GitHub repositories",
+      "Videos, podcasts and daily briefings",
+      "Topic-based discovery and AI-powered search",
+      "Source-linked information for verification",
+    ],
+    focus: ["Artificial Intelligence", "Information Retrieval", "Research Discovery"],
+    image: "/products/ai-pulse.jpg",
+    badge: "Beta",
+  },
+  {
+    id: "amey-ai",
+    name: "Amey AI Labs",
+    tagline: "Private-company intelligence & valuation research",
+    url: "https://ameyailabs.com/",
+    description:
+      "A private-company intelligence platform consolidating company profiles, funding history, valuation context and due-diligence research into one workspace.",
+    features: [
+      "Private-company intelligence and profiles",
+      "Funding history and financial context",
+      "Company valuation research and estimates",
+      "Structured due-diligence briefs",
+      "Evidence-based insights and research transparency",
+      "Credit risk analytics (in development)",
+    ],
+    focus: ["Financial Intelligence", "Company Research", "Valuation Analytics"],
+    image: "/products/amey-ai-labs.jpg",
+  },
+];

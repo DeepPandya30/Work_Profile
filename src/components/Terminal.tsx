@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { links, profile, projects, timeline } from "@/data/profile";
-import { highlightTech, openPalette, openProject, scrollToSection, toggleTheme } from "@/lib/events";
+import { links, products, profile, projects, timeline } from "@/data/profile";
+import { highlightTech, openPalette, openProject, scrollToSection, selectProduct, toggleTheme } from "@/lib/events";
 import { asset } from "@/lib/utils";
 
 type Line = { kind: "cmd" | "out"; text: ReactNode };
 
-const sections = ["about", "experience", "projects", "skills", "github", "contact"];
+const sections = ["about", "live", "experience", "projects", "skills", "github", "contact"];
 const projectIds = projects.map((p) => p.id);
 const allTech = Array.from(new Set(projects.flatMap((p) => p.tech)));
 
@@ -18,7 +18,7 @@ const boot: { cmd: string; out: string[] }[] = [
 ];
 
 const commands = [
-  "help", "whoami", "ls", "open", "stack", "interests", "experience", "theme",
+  "help", "whoami", "ls", "live", "visit", "open", "stack", "interests", "experience", "theme",
   "email", "resume", "github", "palette", "clear", "cd", ...sections,
 ];
 
@@ -37,7 +37,7 @@ function complete(input: string): { value: string; options: string[] } {
     return { value: m.length ? lcp(m) : input, options: m.length > 1 ? m : [] };
   }
   const [cmd, arg = ""] = parts;
-  const pool = cmd === "open" ? projectIds : cmd === "stack" ? allTech.map((t) => t.toLowerCase()) : cmd === "cd" ? sections : [];
+  const pool = cmd === "visit" ? products.map((p) => p.id) : cmd === "open" ? projectIds : cmd === "stack" ? allTech.map((t) => t.toLowerCase()) : cmd === "cd" ? sections : [];
   const m = pool.filter((x) => x.startsWith(arg.toLowerCase()));
   if (m.length === 1) return { value: `${cmd} ${m[0]}`, options: [] };
   return { value: m.length ? `${cmd} ${lcp(m)}` : input, options: m.length > 1 ? m : [] };
@@ -54,6 +54,8 @@ function run(input: string): { out: ReactNode[]; clear?: boolean } {
       out: [
         "commands:",
         "  whoami           who I am",
+        "  live             list live products",
+        "  visit <product>  preview a live product",
         "  ls               list projects",
         "  open <project>   open a project card",
         "  stack <tech>     projects using a tech",
@@ -67,6 +69,14 @@ function run(input: string): { out: ReactNode[]; clear?: boolean } {
   if (c === "whoami") return { out: [`${profile.name} — ${profile.role}`, profile.location] };
   if (c === "ls" || (c === "cat" && args[0] === "projects"))
     return { out: [...projects.map((p) => `${p.id.padEnd(18)} ${p.title}`), "→ `open <id>` to view one"] };
+  if (c === "live")
+    return { out: [...products.map((p) => `${p.id.padEnd(15)} ${p.name} — ${p.tagline}`), "→ `visit <id>` to preview one"] };
+  if (c === "visit") {
+    const p = products.find((x) => x.id === arg || x.id.startsWith(arg) || x.name.toLowerCase().includes(arg));
+    if (!arg || !p) return { out: [`usage: visit <${products.map((x) => x.id).join("|")}>`] };
+    selectProduct(p.id);
+    return { out: [`previewing ${p.name} → ${p.url}`] };
+  }
   if (c === "open") {
     const p = projects.find((x) => x.id === arg || x.id.startsWith(arg) || x.title.toLowerCase().includes(arg));
     if (!arg || !p) return { out: [`usage: open <${projectIds.join("|")}>`] };
@@ -113,7 +123,7 @@ function run(input: string): { out: ReactNode[]; clear?: boolean } {
   return { out: [`command not found: ${c} — type \`help\``] };
 }
 
-const chips = ["help", "ls", "open scholarlens", "stack pytorch", "experience", "theme"];
+const chips = ["help", "live", "ls", "open scholarlens", "stack pytorch", "experience", "theme"];
 
 export function Terminal() {
   const [lines, setLines] = useState<Line[]>([]);

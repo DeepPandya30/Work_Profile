@@ -161,7 +161,7 @@ export function Projects({ activeTech, clearTech }: { activeTech: string | null;
   return (
     <Section
       id="projects"
-      index="03"
+      index="04"
       label="projects"
       title="Project explorer"
       description="Research and engineering work. Filter by area, expand a card for the problem, implementation and architecture."

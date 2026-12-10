@@ -12,6 +12,7 @@ Built with Next.js (static export), TypeScript, Tailwind CSS v4, Framer Motion a
 - **⌘K / Ctrl+K / `/` command palette** — fuzzy search to jump to sections, open projects, highlight technologies, toggle theme, copy email
 - Scroll progress bar and cursor spotlight on cards
 - **About** — intro, current role, interests
+- **Live products** — Morning Market Brief, AI Pulse and Amey AI Labs with real screenshots in a browser frame, live reachability status, features and links (terminal `live` / `visit <id>`, palette)
 - **Experience timeline** — filterable (work / education / teaching / achievements), expandable entries
 - **Project explorer** — category filters, expandable cards with problem, implementation and architecture flow
 - **Skills explorer** — click a technology to highlight the projects that use it (no fake proficiency bars)
@@ -31,6 +32,7 @@ Things to fill in (marked `TODO` in that file):
 | `links.resume` | Add `public/resume.pdf`, then set this to `"/resume.pdf"` to show the Download Resume button |
 | `timeline[quant-risk].period` | Joining month, e.g. `"Oct 2026 – Present"` |
 | `timeline[ait-be].title` | Exact undergraduate degree name |
+| `products[]` | Live products — add an entry and a screenshot in `public/products/` |
 | `projects[].demo` / `images` | Live demo URLs and screenshots (put images in `public/projects/`) |
 
 Empty strings hide the corresponding UI.
