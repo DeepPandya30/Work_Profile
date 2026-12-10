@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deeppandya30.github.io/Work_Profile/sitemap.xml
