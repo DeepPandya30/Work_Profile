@@ -86,7 +86,7 @@ export function ButtonLink({ variant = "ghost", className, children, ...props }:
 
 export function Card({ className, children, ...props }: ComponentProps<"div">) {
   return (
-    <div {...props} className={cn("rounded-xl border border-line bg-elev", className)}>
+    <div {...props} className={cn("spotlight rounded-xl border border-line bg-elev", className)}>
       {children}
     </div>
   );

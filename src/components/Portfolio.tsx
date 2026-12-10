@@ -1,8 +1,10 @@
 "use client";
 
 import { MotionConfig } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { About } from "./About";
+import { CommandPalette } from "./CommandPalette";
+import { ScrollProgress } from "./ScrollProgress";
 import { Contact } from "./Contact";
 import { Experience } from "./Experience";
 import { Footer } from "./Footer";
@@ -16,6 +18,25 @@ export function Portfolio() {
   // Shared between Skills and Projects: clicking a skill highlights projects using it.
   const [activeTech, setActiveTech] = useState<string | null>(null);
 
+  useEffect(() => {
+    // Palette / terminal can highlight a technology.
+    const onTech = (e: Event) => setActiveTech((e as CustomEvent<string | null>).detail);
+    // One listener drives the spotlight glow on every .spotlight card.
+    const onMove = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.<HTMLElement>(".spotlight");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("tech:highlight", onTech);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("tech:highlight", onTech);
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <a
@@ -24,6 +45,8 @@ export function Portfolio() {
       >
         Skip to content
       </a>
+      <ScrollProgress />
+      <CommandPalette />
       <Nav />
       <main>
         <Hero />

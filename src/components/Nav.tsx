@@ -1,9 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Command, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { links, profile } from "@/data/profile";
+import { openPalette, toggleTheme } from "@/lib/events";
 import { cn } from "@/lib/utils";
 import { GitHubIcon } from "./ui";
 
@@ -26,13 +27,7 @@ export function ThemeToggle() {
     () => document.documentElement.classList.contains("dark"),
     () => true,
   );
-  const toggle = () => {
-    const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {}
-  };
+  const toggle = () => toggleTheme();
   return (
     <button
       onClick={toggle}
@@ -96,6 +91,14 @@ export function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
+          <button
+            onClick={openPalette}
+            aria-label="Open command palette"
+            className="hidden h-9 items-center gap-2 rounded-lg border border-line px-2.5 text-xs text-muted transition-colors hover:text-fg sm:inline-flex"
+          >
+            <Command className="size-3.5" />
+            <span className="font-mono">K</span>
+          </button>
           <a
             href={links.github}
             target="_blank"

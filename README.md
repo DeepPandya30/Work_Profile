@@ -8,7 +8,9 @@ Built with Next.js (static export), TypeScript, Tailwind CSS v4, Framer Motion a
 
 ## Features
 
-- **Hero** with an interactive terminal (`help`, `ls`, `whoami`, `projects`, `contact`, `resume`, `clear`, ↑/↓ history)
+- **Hero** with a cursor-reactive dot field and an interactive terminal (`help`, `ls`, `open <project>`, `stack <tech>`, `experience`, `theme`, `email`, Tab completion, ↑/↓ history, tappable command chips)
+- **⌘K / Ctrl+K / `/` command palette** — fuzzy search to jump to sections, open projects, highlight technologies, toggle theme, copy email
+- Scroll progress bar and cursor spotlight on cards
 - **About** — intro, current role, interests
 - **Experience timeline** — filterable (work / education / teaching / achievements), expandable entries
 - **Project explorer** — category filters, expandable cards with problem, implementation and architecture flow

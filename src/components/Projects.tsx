@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { projects, type Project, type ProjectCategory } from "@/data/profile";
 import { asset, cn, norm } from "@/lib/utils";
 import { Section, Tag } from "./ui";
@@ -33,6 +33,11 @@ function Pipeline({ steps }: { steps: string[] }) {
 
 function ProjectCard({ project, activeTech, dimmed }: { project: Project; activeTech: string | null; dimmed: boolean }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const onOpen = (e: Event) => (e as CustomEvent<string>).detail === project.id && setOpen(true);
+    window.addEventListener("project:open", onOpen);
+    return () => window.removeEventListener("project:open", onOpen);
+  }, [project.id]);
   const highlighted = !!activeTech && usesTech(project, activeTech);
   return (
     <motion.article
@@ -43,7 +48,7 @@ function ProjectCard({ project, activeTech, dimmed }: { project: Project; active
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
       className={cn(
-        "flex flex-col rounded-xl border bg-elev transition-colors",
+        "spotlight flex flex-col rounded-xl border bg-elev transition-colors",
         highlighted ? "border-accent/60 shadow-[0_0_0_1px_var(--accent-soft)]" : "border-line hover:border-line-strong",
       )}
     >
@@ -145,6 +150,11 @@ function ProjectCard({ project, activeTech, dimmed }: { project: Project; active
 
 export function Projects({ activeTech, clearTech }: { activeTech: string | null; clearTech: () => void }) {
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
+  useEffect(() => {
+    const reset = () => setCat("All");
+    window.addEventListener("projects:reset", reset);
+    return () => window.removeEventListener("projects:reset", reset);
+  }, []);
   const list = projects.filter((p) => cat === "All" || p.categories.includes(cat as ProjectCategory));
   const matches = activeTech ? projects.filter((p) => usesTech(p, activeTech)).length : 0;
 

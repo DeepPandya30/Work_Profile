@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { FileDown, Mail, MapPin } from "lucide-react";
 import { links, profile } from "@/data/profile";
 import { asset } from "@/lib/utils";
+import { DotField } from "./DotField";
 import { Terminal } from "./Terminal";
 import { ButtonLink, GitHubIcon, LinkedInIcon } from "./ui";
 
@@ -12,9 +13,9 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const words = profile.name.split(" ");
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:grid-cols-[1.1fr_1fr] lg:pb-28">
+    <section id="top" className="relative overflow-clip">
+      <DotField />
+      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:pb-28">
         <div>
           <motion.div
             initial={{ opacity: 0, y: 8 }}
